@@ -38,19 +38,20 @@ function makeSearch(recipe: {
 }
 
 // ---------------------------------------------------------------------------
-// 1. Happy-path: mixed new and returning contributors, bots excluded
+// 1. Mixed activity uses the correct UTC search cutoff across a year boundary
 // ---------------------------------------------------------------------------
 {
+  const repo = "repo:P-r-e-m-i-u-m/open-source-starter-lab";
   const queries: string[] = [];
 
   const search: SearchIssues = async (query: string): Promise<GitHubSearchResult> => {
     queries.push(query);
 
-    if (query.includes("is:issue")) {
+    if (query === `${repo} is:issue created:>=2025-12-28`) {
       return { total_count: 6, items: [] };
     }
 
-    if (query.includes("merged:>=")) {
+    if (query === `${repo} is:pr is:merged merged:>=2025-12-28`) {
       return {
         total_count: 4,
         items: [
@@ -65,12 +66,12 @@ function makeSearch(recipe: {
     }
 
     // alice has no prior merged PRs → new contributor
-    if (query.includes("author:alice")) {
+    if (query === `${repo} is:pr is:merged author:alice merged:<2025-12-28`) {
       return { total_count: 0, items: [] };
     }
 
     // bob has 2 prior merged PRs → returning contributor
-    if (query.includes("author:bob")) {
+    if (query === `${repo} is:pr is:merged author:bob merged:<2025-12-28`) {
       return { total_count: 2, items: [] };
     }
 
@@ -78,13 +79,13 @@ function makeSearch(recipe: {
   };
 
   const summary = await getWeeklyActivity(
-    new Date("2026-09-15T12:00:00Z"),
+    new Date("2026-01-04T00:30:00Z"),
     search
   );
 
   assert.deepEqual(summary, {
     windowDays: 7,
-    since: "2026-09-08",
+    since: "2025-12-28",
     issuesOpened: 6,
     pullRequestsMerged: 4,
     newContributors: 1
@@ -233,6 +234,30 @@ function makeSearch(recipe: {
   assert.ok(formatted.includes("PRs merged: 4"));
   assert.ok(formatted.includes("New contributors: 1"));
   assert.ok(formatted.includes("Since: 2026-09-08"));
+}
+
+// ---------------------------------------------------------------------------
+// 8. An author history search failure rejects the summary with the same error
+// ---------------------------------------------------------------------------
+{
+  const searchError = new Error("Author history search failed");
+  const recentSearch = makeSearch({
+    mergedPRs: {
+      total_count: 1,
+      items: [{ user: { login: "alice", type: "User" } }]
+    }
+  });
+  const search: SearchIssues = async (query) => {
+    if (query.includes("author:alice")) {
+      throw searchError;
+    }
+    return recentSearch(query);
+  };
+
+  await assert.rejects(
+    getWeeklyActivity(new Date("2026-09-15T12:00:00Z"), search),
+    (error: unknown) => error === searchError
+  );
 }
 
 console.log("Weekly summary tests passed.");
