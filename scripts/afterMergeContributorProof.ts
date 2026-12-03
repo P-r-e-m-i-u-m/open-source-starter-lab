@@ -109,6 +109,30 @@ async function githubRequest<T>(
   return (await response.json()) as T;
 }
 
+async function resolvePullRequest(event: GitHubEvent): Promise<GitHubPullRequest | undefined> {
+  if (event.pull_request) {
+    return event.pull_request;
+  }
+
+  const rawPullRequestNumber = process.env.AFTER_MERGE_PR_NUMBER;
+  if (!rawPullRequestNumber) {
+    return undefined;
+  }
+
+  const pullRequestNumber = Number(rawPullRequestNumber);
+  if (!Number.isInteger(pullRequestNumber) || pullRequestNumber <= 0) {
+    throw new Error(`Invalid AFTER_MERGE_PR_NUMBER: ${rawPullRequestNumber}`);
+  }
+
+  const repository = event.repository?.full_name ?? requireEnv("GITHUB_REPOSITORY");
+  const token = process.env.MAINTAINER_TOKEN || requireEnv("GITHUB_TOKEN");
+
+  return githubRequest<GitHubPullRequest>(
+    `/repos/${repository}/pulls/${pullRequestNumber}`,
+    token
+  );
+}
+
 function parseLinkedIssueNumbers(pr: GitHubPullRequest): number[] {
   const text = `${pr.title}\n${pr.body ?? ""}`;
   const closingKeywordPattern =
@@ -486,7 +510,7 @@ async function buildPlan(): Promise<MaintainerActionPlan> {
   }
 
   const event = await readEvent();
-  const pr = event.pull_request;
+  const pr = await resolvePullRequest(event);
 
   if (!pr) {
     return {
@@ -553,7 +577,7 @@ async function main(): Promise<void> {
   }
 
   const event = await readEvent();
-  const pr = event.pull_request;
+  const pr = await resolvePullRequest(event);
   if (!pr) {
     throw new Error("Pull request payload disappeared after planning.");
   }

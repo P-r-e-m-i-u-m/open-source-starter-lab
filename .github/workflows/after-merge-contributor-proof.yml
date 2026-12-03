@@ -1,9 +1,15 @@
 name: Contributor Proof After Merge
 
 on:
-  pull_request_target:
-    types:
-      - closed
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      pull_request_number:
+        description: "Merged PR number to recover when an automated proof run was missed"
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -13,7 +19,6 @@ permissions:
 jobs:
   contributor-proof:
     name: Update Wall And Thank Contributor
-    if: github.event.pull_request.merged == true
     runs-on: ubuntu-latest
     timeout-minutes: 15
     concurrency:
@@ -21,28 +26,52 @@ jobs:
       cancel-in-progress: false
 
     steps:
+      - name: Find merged pull request
+        id: merged-pr
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          REQUESTED_PR_NUMBER: ${{ inputs.pull_request_number }}
+        run: |
+          if [ -n "$REQUESTED_PR_NUMBER" ]; then
+            echo "number=$REQUESTED_PR_NUMBER" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          number="$(gh api "/repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}/pulls" --jq '[.[] | select(.merged_at != null)][0].number // empty')"
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+
+      - name: Skip non-PR push
+        if: steps.merged-pr.outputs.number == ''
+        run: echo "No merged pull request is associated with this push."
+
       - name: Checkout
+        if: steps.merged-pr.outputs.number != ''
         uses: actions/checkout@v5
         with:
-          ref: ${{ github.event.pull_request.base.ref }}
+          ref: ${{ github.ref_name }}
           token: ${{ github.token }}
 
       - name: Setup Node
+        if: steps.merged-pr.outputs.number != ''
         uses: actions/setup-node@v6
         with:
           node-version: 24
           cache: npm
 
       - name: Install
+        if: steps.merged-pr.outputs.number != ''
         run: npm ci
 
       - name: Update contributor proof
+        if: steps.merged-pr.outputs.number != ''
         run: npm run pr:after-merge
         env:
           GITHUB_TOKEN: ${{ github.token }}
           MAINTAINER_TOKEN: ${{ secrets.MAINTAINER_TOKEN }}
+          AFTER_MERGE_PR_NUMBER: ${{ steps.merged-pr.outputs.number }}
 
       - name: Commit First Merge Wall update
+        if: steps.merged-pr.outputs.number != ''
         run: |
           if git diff --quiet -- docs/FIRST_MERGE_WALL.md contributors/passports; then
             echo "No contributor proof change needed."
