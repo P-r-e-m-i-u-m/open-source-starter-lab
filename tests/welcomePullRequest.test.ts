@@ -1,4 +1,6 @@
 import assert from "node:assert";
+import { execFileSync } from "node:child_process";
+import path from "node:path";
 import {
   analyzePrBody,
   formatCheck,
@@ -112,5 +114,30 @@ assert.ok(
   )
 );
 assert.ok(!unlinkedComment.includes("Suggested next edit:"));
+
+// 7. Issue URL linking, alternative headings, and null-user fallback.
+const urlLinkedQuality = analyzePrBody(
+  "## Changes made\nUpdated script.\n## Verification\nRan npm run check.\nResolves https://github.com/P-r-e-m-i-u-m/open-source-starter-lab/issues/641"
+);
+assert.strictEqual(urlLinkedQuality.hasWhatChanged, true);
+assert.strictEqual(urlLinkedQuality.hasTesting, true);
+assert.strictEqual(urlLinkedQuality.hasCheckCommand, true);
+assert.strictEqual(urlLinkedQuality.hasLinkedIssue, true);
+
+const anonymousComment = buildComment(
+  { ...samplePr, user: null },
+  true,
+  urlLinkedQuality
+);
+assert.ok(anonymousComment.includes("Thanks @there."));
+
+// 8. --dry-run executes offline without touching GitHub.
+const dryRunOutput = execFileSync(
+  "node",
+  [path.resolve("dist/scripts/welcomePullRequest.js"), "--dry-run"],
+  { encoding: "utf8" }
+);
+assert.ok(dryRunOutput.includes("<!-- oss-lab-pr-welcome-guard -->"));
+assert.ok(dryRunOutput.includes("Thanks @new-contributor."));
 
 console.log("Welcome pull request script tests passed.");
