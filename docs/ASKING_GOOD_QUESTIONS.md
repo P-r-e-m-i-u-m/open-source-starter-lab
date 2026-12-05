@@ -52,7 +52,10 @@ Screenshots are helpful when:
 
 ---
 
+
 ## Copy-Paste Question Template
+
+Use the following template when asking a question:
 
 ```markdown
 ### What I am trying to do
@@ -72,11 +75,9 @@ Screenshots are helpful when:
 <!-- Describe the expected result -->
 
 ### Environment
-- OS: <!-- Windows / macOS / Linux -->
+- OS: Windows / macOS / Linux
 - Additional info:
 ```
-
----
 
 ## Final Checklist
 
