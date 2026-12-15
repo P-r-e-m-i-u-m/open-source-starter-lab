@@ -166,5 +166,31 @@ assert.deepEqual(
   premEntries
 );
 
-console.log("Additional timeline tests passed.");
+// Table header and separator rows are ignored
+assert.deepEqual(
+  parseContributorTimeline(`
+| PR | Date | Status | Title |
+| --- | --- | --- | --- |
+| #7 | 2026-02-01 | merged | Real row |
+`),
+  [{ prNumber: 7, date: "2026-02-01", title: "Real row" }]
+);
 
+// Windows (CRLF) line endings and indented rows are parsed correctly
+assert.deepEqual(
+  parseContributorTimeline(
+    "  | #2 | 2026-03-02 | merged | Second |\r\n| #1 | 2026-03-01 | merged | First |\r\n"
+  ),
+  [
+    { prNumber: 1, date: "2026-03-01", title: "First" },
+    { prNumber: 2, date: "2026-03-02", title: "Second" }
+  ]
+);
+
+// timeline() prints one header line plus one numbered line per entry
+assert.equal(validLogMessages.length, premEntries.length + 1);
+validLogMessages.slice(1).forEach((line, index) => {
+  assert.ok(line.startsWith(`${index + 1}. `));
+});
+
+console.log("Additional timeline tests passed.");
