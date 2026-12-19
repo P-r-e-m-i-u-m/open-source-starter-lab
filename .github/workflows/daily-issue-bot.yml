@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   issues: write
 
 jobs:
@@ -32,8 +32,8 @@ jobs:
       - name: Install
         run: npm ci
 
-      - name: Create issue
+      - name:  Create Daily Starter Issue
         run: npm run issue:create
         env:
-          GITHUB_TOKEN: ${{ secrets.MAINTAINER_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DAILY_ISSUE_COUNT: 5
