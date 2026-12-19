@@ -35,5 +35,5 @@ jobs:
       - name:  Create Daily Starter Issue
         run: npm run issue:create
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
           DAILY_ISSUE_COUNT: 5
