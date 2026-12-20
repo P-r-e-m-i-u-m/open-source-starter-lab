@@ -6,8 +6,8 @@ This passport records reviewed, merged contributions in Open Source Starter Lab.
 
 - Level: 3 - Trust Builder
 - First merged PR: #140
-- Latest merged PR: #396
-- Primary skill: testing
+- Latest merged PR: #669
+- Primary skill: open source workflow
 - Proof: merged pull request with maintainer review and project checks
 
 ## Verified Contributions
@@ -38,9 +38,11 @@ This passport records reviewed, merged contributions in Open Source Starter Lab.
 
 | #396 | 2026-09-24 | testing | test: cover topContributorsByMergedPRs in leaderboard plugin | #342 |
 
+| #669 | 2026-12-20 | open source workflow | Title: fix: pass GitHub token to daily issue bot | No linked issue was found in the PR body. |
+
 ## Suggested Next Step
 
-- Second PR route: #402 Catch workflows stuck in queued for hours
+- Second PR route: #664 Give src/plugins/timeline.ts some real test coverage
 
 ## Share Line
 
