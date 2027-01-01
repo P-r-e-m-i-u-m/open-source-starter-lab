@@ -1,6 +1,6 @@
 # Maintainer Dashboard
 
-Generated: 2026-12-01
+Generated: 2027-01-01
 
 This dashboard is the small operating view for Open Source Starter Lab. It keeps the repo looking alive, curated, and reviewable without making contributors guess what is happening.
 
@@ -29,7 +29,7 @@ Every daily issue should include context, goal, suggested files, acceptance crit
 | Contributor | Level | Contributions | Proof |
 | --- | --- | --- | --- |
 | @P-r-e-m-i-u-m | 3 - Trust Builder | 22 | [passport](../contributors/passports/p-r-e-m-i-u-m.md) |
-| @payal-tyagi07 | 3 - Trust Builder | 12 | [passport](../contributors/passports/payal-tyagi07.md) |
+| @payal-tyagi07 | 3 - Trust Builder | 13 | [passport](../contributors/passports/payal-tyagi07.md) |
 | @meenakshirejeendran | 3 - Trust Builder | 11 | [passport](../contributors/passports/meenakshirejeendran.md) |
 | @Prem759-0 | 3 - Trust Builder | 9 | [passport](../contributors/passports/prem759-0.md) |
 | @badrisatyam1-ctrl | 3 - Trust Builder | 7 | [passport](../contributors/passports/badrisatyam1-ctrl.md) |
@@ -85,6 +85,7 @@ Every daily issue should include context, goal, suggested files, acceptance crit
 | @dhruvatr | 1 - First PR Contributor | 1 | [passport](../contributors/passports/dhruvatr.md) |
 | @halilmertsenturk | 1 - First PR Contributor | 1 | [passport](../contributors/passports/halilmertsenturk.md) |
 | @Hariharan18092006 | 1 - First PR Contributor | 1 | [passport](../contributors/passports/hariharan18092006.md) |
+| @hasinir0217 | 1 - First PR Contributor | 1 | [passport](../contributors/passports/hasinir0217.md) |
 | @Himanshu024-boop | 1 - First PR Contributor | 1 | [passport](../contributors/passports/himanshu024-boop.md) |
 | @Ian-Kimani | 1 - First PR Contributor | 1 | [passport](../contributors/passports/ian-kimani.md) |
 | @iUjjwalRaj | 1 - First PR Contributor | 1 | [passport](../contributors/passports/iujjwalraj.md) |
@@ -97,6 +98,8 @@ Every daily issue should include context, goal, suggested files, acceptance crit
 | @KrishKumar3k | 1 - First PR Contributor | 1 | [passport](../contributors/passports/krishkumar3k.md) |
 | @kulkarniatharva118 | 1 - First PR Contributor | 1 | [passport](../contributors/passports/kulkarniatharva118.md) |
 | @lvl1sleepy | 1 - First PR Contributor | 1 | [passport](../contributors/passports/lvl1sleepy.md) |
+| @Mazen-alshryfy | 1 - First PR Contributor | 1 | [passport](../contributors/passports/mazen-alshryfy.md) |
+| @mscfeb | 1 - First PR Contributor | 1 | [passport](../contributors/passports/mscfeb.md) |
 | @NaDa042 | 1 - First PR Contributor | 1 | [passport](../contributors/passports/nada042.md) |
 | @nanookclaw | 1 - First PR Contributor | 1 | [passport](../contributors/passports/nanookclaw.md) |
 | @o231152-cloud | 1 - First PR Contributor | 1 | [passport](../contributors/passports/o231152-cloud.md) |
@@ -112,6 +115,7 @@ Every daily issue should include context, goal, suggested files, acceptance crit
 | @samarkumar4355 | 1 - First PR Contributor | 1 | [passport](../contributors/passports/samarkumar4355.md) |
 | @Sambhavj2001 | 1 - First PR Contributor | 1 | [passport](../contributors/passports/sambhavj2001.md) |
 | @sanju-2510 | 1 - First PR Contributor | 1 | [passport](../contributors/passports/sanju-2510.md) |
+| @Sanjubhati1010 | 1 - First PR Contributor | 1 | [passport](../contributors/passports/sanjubhati1010.md) |
 | @ShifaMaheen21 | 1 - First PR Contributor | 1 | [passport](../contributors/passports/shifamaheen21.md) |
 | @Shreya657 | 1 - First PR Contributor | 1 | [passport](../contributors/passports/shreya657.md) |
 | @shruticodes-star | 1 - First PR Contributor | 1 | [passport](../contributors/passports/shruticodes-star.md) |
